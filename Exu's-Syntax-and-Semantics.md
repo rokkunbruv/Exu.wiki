@@ -204,7 +204,7 @@ proc procedure2() {
 
 Procedures are declared in the global scope. This means that procedures cannot be declared inside blocks or procedure bodies.
 
-## Main Procedure
+### Main Procedure
 
 Each source file must contain a `main` procedure. The main procedure will contain statements to be executed by the interpreter as the main procedure will be automatically called upon execution. The `main` procedure must not accept any parameters and return a value.
 
@@ -221,3 +221,15 @@ proc main(num args) -> num {
 ```
 
 *Note: In the REPL interface, the user cannot declare procedures as the environment is enclosed by an implicit main procedure.*
+
+## Functions
+
+TODO
+
+## Entities
+
+TODO
+
+## Entity Actions
+
+TODO
