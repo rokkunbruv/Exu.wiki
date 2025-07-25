@@ -72,7 +72,7 @@ TODO
 
 ### Call
 
-Call expressions are declared by the parentheses operators `()`. This call operator can only be applied to an identifier, which includes variable and entity field identifiers. Expressions can be passed as arguments to the parentheses.
+Call expressions are declared by the parentheses operators `()`. This call operator can only be applied to an identifier, which includes *variable* and *entity field* identifiers. Expressions can be passed as arguments to the parentheses.
 
 ## Comments
 
@@ -100,13 +100,13 @@ let <type> <identifier>: <expression>; # e.g. let str name: "rokkunbruv";
 
 where `<expression>` is the expression to which the variable binds to upon initialization. The assignment operator `:` is used to bind the initializer expression to the variable.
 
-Variables in Exu cannot be redeclared or reinitialized. However, they can be assigned using the assignment operator as shown by the following syntax below:
+Variables in Exu *cannot be redeclared or reinitialized*. However, they can be assigned and reassigned using the assignment operator as shown by the following syntax below:
 
 ```
 <identifier>: <expression>; # e.g. name: "rocky";
 ```
 
-Assignments are statements in Exu, which means that variables cannot be assigned in the middle of an expression.
+Assignments are statements in Exu, which means that variables *cannot be assigned in the middle of an expression*.
 
 ```
 1 + a: 2; # SYNTAX ERROR
@@ -133,7 +133,7 @@ if (<condition>) then {
 }
 ```
 
-where <condition> is an expression that **must evaluate to a boolean**.
+where `<condition>` is an expression that **must evaluate to a boolean**.
 
 An optional else block may be added after the then block as follows:
 
@@ -159,7 +159,7 @@ proc <identifier>(<params>) {
 }
 ```
 
-where <identifier> is the name of the procedure and <params> are comma-separated sequence of the procedure's parameters. Each parameter is denoted by the following syntax:
+where `<identifier>` is the name of the procedure and `<params>` are comma-separated sequence of the procedure's parameters. Each parameter is denoted by the following syntax:
 
 ```
 <type> <param-name>
