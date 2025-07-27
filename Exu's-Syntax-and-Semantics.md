@@ -149,80 +149,9 @@ if (<condition>) then {
 
 TODO
 
-## Procedures
-
-Procedure are non first-class functions. They are expressed by the following syntax:
-
-```
-proc <identifier>(<params>) {
-   # Procedure contents...
-}
-```
-
-where `<identifier>` is the name of the procedure and `<params>` are comma-separated sequence of the procedure's parameters. Each parameter is denoted by the following syntax:
-
-```
-<type> <param-name>
-```
-
-Procedures may optionally return a value. In which case, it must specify a return type with the following syntax:
-
-```
-proc <identifier>(<params>) -> <return_type> {
-    # Procedure contents...
-}
-```
-
-When a return type is explicitly stated, the procedure must have a return statement denoted as such:
-
-```
-ret <return-expression>;
-```
-
-Failing to return a value when the return type is explicitly declared will throw an error.
-
-```
-# SYNTAX ERROR
-proc procedure() -> num {
-    1 + 1;
-}
-```
-
-Similarly, any return type mismatches or returning a value when the return type is not explicitly declared will also throw an error.
-
-```
-# SYNTAX ERROR
-proc procedure1() -> num {
-    ret "string";
-}
-
-# SYNTAX ERROR
-proc procedure2() {
-    ret "string";
-}
-```
-
-Procedures are declared in the global scope. This means that procedures cannot be declared inside blocks or procedure bodies.
-
-### Main Procedure
-
-Each source file must contain a `main` procedure. The main procedure will contain statements to be executed by the interpreter as the main procedure will be automatically called upon execution. The `main` procedure must not accept any parameters and return a value.
-
-```
-# VALID
-proc main() {
-   # Code to be executed by the interpreter
-}
-
-# INVALID
-proc main(num args) -> num {
-   # Code to be executed by the interpreter
-}
-```
-
-*Note: In the REPL interface, the user cannot declare procedures as the environment is enclosed by an implicit main procedure.*
-
 ## Functions
+
+TODO
 
 TODO
 
@@ -233,3 +162,7 @@ TODO
 ## Entity Actions
 
 TODO
+
+## Note on Identifiers
+
+An identifier can only be mapped or used on a single object *(variable, function, entity, etc.)*. The interpreter will throw an error if an identifier is used more than once.
