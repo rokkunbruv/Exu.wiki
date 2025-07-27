@@ -151,9 +151,60 @@ TODO
 
 ## Functions
 
-TODO
+Functions in Exu are first-class, which means that Exu supports higher-order functions, functions as arguments, and function binding to a variable. Functions in Exu can be declared in two different ways:
 
-TODO
+1. When declaring a function in the **global scope**, the function is declared as such:
+
+```
+fn <name>(<params>) -> <return_type> {
+    # Function body here...
+}
+```
+
+where `<name>` is the function's name, `<params>` is the function parameters, and `<return_type>` is the expected return type of the function.
+
+Similarly, a function with no return value is declared as such:
+
+```
+fn <name>(<params>) {
+    # Function body here...
+}
+```
+
+2. When declaring a function in the **local scope**, that is the function is declared within a global function body, the function is declared as such:
+
+```
+let <name>: fn(<params>) -> <return_type> {
+    # Function body here...
+};
+```
+
+Similarly, a function with no return value is declared as such:
+
+```
+let <name>: fn(<params>) {
+    # Function body here...
+};
+```
+
+Since functions are treated as values in Exu, they can be assigned to a variable given that they hold the type of the function to be assigned to.
+
+```
+# Function "func" is declared and initialized
+let func: fn() {};
+
+# Variable "var" is declared
+let fn() var;
+
+# Function "func" is assigned to the variable "var"
+var: func;
+```
+
+### Main Function
+
+All Exu source code files must have a global `main` function. The code you want to be executed are expected to be in the main function body. The main function is automatically executed by the interpreter upon running the source file.
+
+This `main` function does not take any parameters and does not return a value. Hence, the main function has the type `fn()->None`. If this type is not satisfied, the interpreter will throw an error.
 
 ## Entities
 
@@ -166,3 +217,15 @@ TODO
 ## Note on Identifiers
 
 An identifier can only be mapped or used on a single object *(variable, function, entity, etc.)*. The interpreter will throw an error if an identifier is used more than once.
+
+## The Global Scope
+
+The global scope is expected to consist of global function declarations, entity declarations, and action declarations. All declared globals can be accessed anywhere in the source code. That means that the order of declaration of your globals does not matter.
+
+```
+fn main()
+    func(); # This won't throw an error
+}
+
+fn func() {}
+```
