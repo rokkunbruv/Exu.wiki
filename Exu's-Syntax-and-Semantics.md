@@ -200,6 +200,24 @@ let fn() var;
 var: func;
 ```
 
+### Global vs Local Functions
+
+Global and local functions in Exu are pretty much similar, except for one difference. Global functions in Exu are **immutable**, which means identifier bindings of global functions cannot be reassigned *(even if the type of the reassigned function shares the same type as the global function)*.
+
+```
+fn globalFunction() {
+    # Global function body...
+}
+
+fn main() {
+    let fn()->None localFunction: fn() {
+        # Local function body...
+    };
+
+    globalFunction: localFunction; # Throws an error
+}
+```
+
 ### Main Function
 
 All Exu source code files must have a global `main` function. The code you want to be executed are expected to be in the main function body. The main function is automatically executed by the interpreter upon running the source file.
