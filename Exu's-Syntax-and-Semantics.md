@@ -68,7 +68,15 @@ Comparison expressions can be chained by other expressions.
 
 ### Logical
 
-TODO
+Logical expressions in Exu supports the following operators:
+
+**And** - The `&` infix operator can be used to create an and expression. This operator can be used between two booleans to produce a boolean.
+
+**Or** - The `|` infix operator can be used to create an or expression. This operator can be used between two booleans to produce a boolean.
+
+**Not** - The `!` prefix operator can be used to create a not expression. This operator can be used on a boolean to produce a boolean.
+
+Logical expressions can be chained by other expressions.
 
 ### Call
 
@@ -147,7 +155,15 @@ if (<condition>) then {
 
 ## Loops
 
-TODO
+As of now, Exu supports `while` loops. `while` loops are expressed by the following syntax:
+
+```
+while (<condition>) do {
+    # loop body...
+}
+```
+
+where `<condition>` is an expression that **must evaluate to a boolean**.
 
 ## Functions
 
