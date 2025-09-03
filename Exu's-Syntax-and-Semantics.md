@@ -1,4 +1,4 @@
-Exu is a statically-typed general-purpose programming language with functional and object-oriented features.
+Exu is a statically- and strongly- typed general-purpose programming language with functional and object-oriented features.
 
 ## Types
 
