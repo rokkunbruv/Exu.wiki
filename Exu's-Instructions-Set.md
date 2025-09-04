@@ -6,8 +6,8 @@ Instruction keywords are denoted in lowercase letters while constants are denote
 
 - `mov DEST SRC` - Moves a value from `SRC` register to `DEST` register.
 - `load DEST ADDR` - Loads a value stored at `ADDR` address to `DEST` register.
-- `loadi DEST VAL` - Loads an immediate value VAL to `DEST` register.
-- `loadaddr DEST ADDR` - Loads an immediate address ADDR to `DEST` register.
+- `loadi DEST VAL` - Loads an immediate value `VAL` to `DEST` register.
+- `loadaddr DEST ADDR` - Loads an immediate address `ADDR` to `DEST` register.
 - `store SRC ADDR` - Stores a value stored at `SRC` register to `ADDR` address.
 
 ### Arithmetic Instructions
@@ -40,7 +40,7 @@ Instruction keywords are denoted in lowercase letters while constants are denote
 
 ### Jump Instructions
 
-- `jmp OFFSET` - Jumps to a location in the instructions list based on an `OFFSET` value from the current ExVM program counter. The `OFFSET` value is signed. A positive OFFSET value offsets after the current program counter while a negative `OFFSET` value offsets before the current program counter.
+- `jmp OFFSET` - Jumps to a location in the instructions list based on an `OFFSET` value from the current ExVM program counter. The `OFFSET` value is signed. A positive `OFFSET` value offsets after the current program counter while a negative `OFFSET` value offsets before the current program counter.
 - `jmponfalse SRC OFFSET` - Jumps to a location in the instructions list with a right offset from the current ExVM program counter. The magnitude of the jump is determined by an `OFFSET` value.
 - `jmplabel LABEL` - Jumps to a label specified by a `LABEL` string.
 - `jmptocaller` - Jumps to the location in the instruction list. This location address is obtained from popping the ExVM stack. This instruction throws an expression if the top of the stack does not hold an address in the instruction list.
@@ -53,4 +53,4 @@ Instruction keywords are denoted in lowercase letters while constants are denote
 
 ### Utility Instructions
 
-- `println SRC` - Outputs the value stored in SRC register in a line in the output buffer.
+- `println SRC` - Outputs the value stored in `SRC` register in a line in the output buffer.
